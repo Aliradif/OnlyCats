@@ -1,0 +1,161 @@
+#!/bin/bash
+
+# OnlyCats EC2 Setup Script
+exec > >(tee /var/log/user-data.log|logger -t user-data -s 2>/dev/console) 2>&1
+
+echo "🐱 Starting OnlyCats server setup..."
+echo "Timestamp: $(date)"
+
+# Update system
+echo "📦 Updating system packages..."
+apt-get update -y
+apt-get upgrade -y
+
+# Install Node.js 18.x
+echo "📦 Installing Node.js 18.x..."
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+apt-get install -y nodejs
+
+# Install additional dependencies
+echo "📦 Installing additional packages..."
+apt-get install -y git nginx build-essential
+
+# Install PM2 for process management
+echo "📦 Installing PM2..."
+npm install -g pm2
+
+# Create app user
+echo "👤 Creating app user..."
+useradd -m -s /bin/bash onlycats
+usermod -aG sudo onlycats
+
+# Clone repository (will be replaced with actual repo URL)
+echo "📥 Cloning OnlyCats repository..."
+cd /home/onlycats
+# GITHUB_REPO_URL_PLACEHOLDER
+git clone GITHUB_REPO_URL_PLACEHOLDER app
+cd app/onlycats-app/server
+
+# Set ownership
+chown -R onlycats:onlycats /home/onlycats/app
+
+# Install dependencies
+echo "📦 Installing OnlyCats dependencies..."
+sudo -u onlycats npm ci --production
+
+# Create environment file
+echo "🔧 Setting up environment variables..."
+sudo -u onlycats tee .env > /dev/null << EOL
+NODE_ENV=production
+PORT=5000
+MONGODB_URI=mongodb+srv://onlycats_user:YY9epd9rpO0bLIPj@onlycats-production.0dq1ijg.mongodb.net/?retryWrites=true&w=majority&appName=onlycats-production
+JWT_SECRET=onlycats-super-secure-production-jwt-secret-key-32-chars-minimum
+AWS_S3_BUCKET=onlycats-uploads-20250801233732
+AWS_REGION=us-east-1
+CORS_ORIGIN=https://\$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)
+RATE_LIMIT_WINDOW=15
+RATE_LIMIT_MAX_REQUESTS=100
+EOL
+
+# Start application with PM2
+echo "🚀 Starting OnlyCats application..."
+sudo -u onlycats pm2 start src/index.js --name onlycats
+sudo -u onlycats pm2 startup
+sudo env PATH=\$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u onlycats --hp /home/onlycats
+sudo -u onlycats pm2 save
+
+# Configure Nginx
+echo "🔧 Configuring Nginx..."
+tee /etc/nginx/sites-available/onlycats > /dev/null << EOL
+server {
+    listen 80;
+    server_name _;
+    
+    # Security headers
+    add_header X-Frame-Options DENY;
+    add_header X-Content-Type-Options nosniff;
+    add_header X-XSS-Protection "1; mode=block";
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    
+    # Rate limiting
+    limit_req_zone \\\$binary_remote_addr zone=api:10m rate=10r/s;
+    limit_req_zone \\\$binary_remote_addr zone=auth:10m rate=5r/m;
+    
+    # API endpoints
+    location /api/ {
+        limit_req zone=api burst=20 nodelay;
+        
+        proxy_pass http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \\\$http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host \\\$host;
+        proxy_set_header X-Real-IP \\\$remote_addr;
+        proxy_set_header X-Forwarded-For \\\$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \\\$scheme;
+        proxy_cache_bypass \\\$http_upgrade;
+        proxy_read_timeout 60s;
+        proxy_connect_timeout 60s;
+    }
+    
+    # Auth endpoints with stricter rate limiting
+    location /api/auth/ {
+        limit_req zone=auth burst=5 nodelay;
+        
+        proxy_pass http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host \\\$host;
+        proxy_set_header X-Real-IP \\\$remote_addr;
+        proxy_set_header X-Forwarded-For \\\$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \\\$scheme;
+    }
+    
+    # Health check
+    location /health {
+        access_log off;
+        return 200 "OnlyCats API is healthy! 🐱\\n";
+        add_header Content-Type text/plain;
+    }
+    
+    # Default API info
+    location / {
+        return 200 "OnlyCats API Server is running! 🐱\\nVisit /api/health for health check\\n";
+        add_header Content-Type text/plain;
+    }
+}
+EOL
+
+# Enable nginx site
+ln -sf /etc/nginx/sites-available/onlycats /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+nginx -t && systemctl reload nginx
+
+# Start and enable services
+systemctl start nginx
+systemctl enable nginx
+
+# Setup log rotation
+tee /etc/logrotate.d/onlycats > /dev/null << EOL
+/var/log/user-data.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+}
+EOL
+
+echo "🎉 OnlyCats server setup completed!"
+echo "✅ Server is running on port 5000"
+echo "✅ Nginx is proxying requests on port 80"
+echo "✅ PM2 is managing the application process"
+echo "✅ Application logs: pm2 logs onlycats"
+echo "✅ Setup logs: /var/log/user-data.log"
+
+# Get instance info
+INSTANCE_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+echo "🌐 Your OnlyCats API will be available at: http://$INSTANCE_IP"
+echo "🔍 Health check: http://$INSTANCE_IP/api/health"
+
+echo "📝 Setup completed at: $(date)"
