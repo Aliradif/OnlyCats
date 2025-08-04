@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
 const Post = require('../models/Post');
-const { uploadMultiple } = require('../middleware/upload');
+const { uploadMultiple } = require('../middleware/azure-upload');
 
 // @route   GET /api/posts
 router.get('/', auth, async (req, res) => {
@@ -46,22 +46,20 @@ router.post('/', auth, uploadMultiple('media', 4), async (req, res) => {
             postData.media = req.processedMedia.map(media => {
                 if (media.type === 'image') {
                     return {
-                        url: `/uploads/${media.medium}`,
-                        thumbnail: `/uploads/${media.thumbnail}`,
+                        url: media.url,
+                        thumbnail: media.thumbnail,
                         type: 'image',
                         dimensions: media.dimensions
                     };
                 } else if (media.type === 'video') {
                     return {
-                        url: `/uploads/${media.video}`,
-                        thumbnail: `/uploads/${media.thumbnail}`,
-                        preview: `/uploads/${media.preview}`,
+                        url: media.url,
+                        thumbnail: media.thumbnail || media.url,
                         type: 'video',
-                        duration: media.duration,
                         dimensions: media.dimensions
                     };
                 }
-            });
+            }).filter(Boolean);
         }
 
         const newPost = new Post(postData);

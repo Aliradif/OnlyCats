@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyCats Test</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="landing-page">
+        <h1>OnlyCats App Test</h1>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="alert('Primary button works!')">Test Primary</button>
+            <button class="btn btn-secondary" onclick="alert('Secondary button works!')">Test Secondary</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('Test script loaded');
+        
+        // Simple test without the complex class
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded');
+            
+            // Test CSS variables
+            const root = document.documentElement;
+            const bgColor = getComputedStyle(root).getPropertyValue('--bg-primary');
+            console.log('CSS variable --bg-primary:', bgColor);
+            
+            // Test button clicks
+            document.body.addEventListener('click', (e) => {
+                if (e.target.matches('.btn')) {
+                    console.log('Button clicked:', e.target.textContent);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

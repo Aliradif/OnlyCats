@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Test</title>
+</head>
+<body>
+    <button id="joinPrideBtn">Join the Pride</button>
+    <button id="loginBtn">Login</button>
+    <button id="exploreFeedBtn">Explore Posts</button>
+    
+    <div id="explorePage" style="display: none;">Explore Page Content</div>
+
+    <script>
+        console.log('Loading test script...');
+        
+        // Test button existence
+        const joinPrideBtn = document.getElementById('joinPrideBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const exploreFeedBtn = document.getElementById('exploreFeedBtn');
+        
+        console.log('Join Pride button found:', !!joinPrideBtn);
+        console.log('Login button found:', !!loginBtn);
+        console.log('Explore Feed button found:', !!exploreFeedBtn);
+        
+        // Test if main-simple.js loaded
+        console.log('window.onlyCatsApp exists:', !!window.onlyCatsApp);
+        
+        // Add simple test handlers
+        if (joinPrideBtn) {
+            joinPrideBtn.addEventListener('click', () => {
+                console.log('Join Pride clicked - test handler');
+                alert('Join Pride clicked!');
+            });
+        }
+        
+        if (loginBtn) {
+            loginBtn.addEventListener('click', () => {
+                console.log('Login clicked - test handler');
+                alert('Login clicked!');
+            });
+        }
+        
+        if (exploreFeedBtn) {
+            exploreFeedBtn.addEventListener('click', () => {
+                console.log('Explore Feed clicked - test handler');
+                alert('Explore Feed clicked!');
+            });
+        }
+    </script>
+    
+    <!-- Load the actual main-simple.js -->
+    <script src="scripts/main-simple.js"></script>
+    
+    <script>
+        // Check after main-simple.js loads
+        setTimeout(() => {
+            console.log('After main-simple.js load:');
+            console.log('window.onlyCatsApp exists:', !!window.onlyCatsApp);
+            if (window.onlyCatsApp) {
+                console.log('OnlyCatsApp instance found!');
+            } else {
+                console.error('OnlyCatsApp instance not found!');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

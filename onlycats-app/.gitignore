@@ -1,0 +1,191 @@
+# 🔒 OnlyCats Security - DO NOT COMMIT SECRETS
+# ================================================
+
+# Environment Variables (CRITICAL - Contains API Keys & Secrets)
+.env
+.env.local
+.env.production
+.env.development
+.env.staging
+*.env
+
+# Azure & Cloud Configuration Files
+azure-infrastructure-info.txt
+azure-api-deployment-info.txt
+azure-frontend-deployment-info.txt
+aws-deployment-info.txt
+amplify-deployment-info.txt
+
+# Private Keys & Certificates
+*.pem
+*.key
+*.p12
+*.pfx
+onlycats-key*
+*-key-secure.pem
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs (May contain sensitive information)
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components
+
+# Node.js Dependencies
+node_modules/
+jspm_packages/
+
+# Snowpack dependency directory
+web_modules/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Build Outputs
+dist/
+build/
+out/
+
+# Deployment Temp Files
+azure-deploy-temp/
+azure-frontend-deploy/
+deployment-temp/
+
+# IDE & Editor Files
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Upload Directories (May contain user data)
+uploads/
+server/uploads/
+src/uploads/
+temp/
+tmp/
+
+# Cache Directories
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Webpack Bundle Analyzer
+.webpack-bundle-analyzer/
+
+# Local Development
+*.local
+
+# Test Files with Sensitive Data
+test-secrets.js
+test-credentials.js
+
+# Database Exports
+*.sql
+*.dump
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Docker
+.dockerignore
+
+# MongoDB
+mongodb-data/
+
+# Redis
+dump.rdb
+
+# Backup Files
+*.backup
+*.bak
+
+# Configuration Override Files
+config.override.js
+config.local.js

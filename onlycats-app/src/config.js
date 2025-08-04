@@ -5,7 +5,7 @@
 export const API_CONFIG = {
     BASE_URL: window.location.hostname === 'localhost' 
         ? 'http://localhost:5000/api'
-        : 'https://your-railway-app.up.railway.app/api', // Replace with your actual URL
+        : `${window.location.protocol}//${window.location.host}/api`, // Production - uses same domain
     
     TIMEOUT: 10000, // 10 seconds
     

@@ -1,7 +1,7 @@
 // API Configuration - automatically detects environment
-const API_BASE_URL = process.env.NODE_ENV === 'production' 
-    ? 'https://your-railway-app.up.railway.app/api'  // Replace with your Railway URL
-    : 'http://localhost:5000/api';
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:5000/api'  // Development
+    : `${window.location.protocol}//${window.location.host}/api`;  // Production - uses same domain
 
 // Authentication
 async function login(email, password) {

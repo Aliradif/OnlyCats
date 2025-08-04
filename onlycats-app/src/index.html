@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="OnlyCats - The purrfect social network for cats and their humans. Share photos, connect with other pet parents, and create amazing profiles for your feline friends.">
+    <meta nam                <textarea id="explorePostText" placeholder="Whar cat up🐱"></textarea>
+                <div class="media-controls">
+                    <button class="btn btn-secondary" id="exploreAddMediaBtn">📷 Add Photo/Video</button>
+                    <input type="file" id="explorePostMedia" accept="image/*,video/*" style="display: none;">
+                    <button class="btn btn-primary" id="exploreSharePostBtn">Share</button>
+                </div>
+                <div id="exploreMediaPreview"></div>ription" content="OnlyCats - The purrfect social network for cats and their humans. Share photos, connect with other pet parents, and create amazing profiles for your feline friends.">
     <meta name="keywords" content="cats, pets, social media, pet community, cat photos, pet profiles">
     <meta name="author" content="OnlyCats">
     <meta property="og:title" content="OnlyCats - Social Media for Cats & Pets">
@@ -21,6 +27,9 @@
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/feed.css">
     <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="styles/dark-mode.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/discovery.css">
 </head>
 <body>
     <!-- Landing Page -->
@@ -77,10 +86,13 @@
                     <text x="85" y="85" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">OnlyCats</text>
                 </svg>
             </div>
+            <div class="header-actions">
+                <button class="btn dark-mode-toggle" id="darkModeToggle">🌙</button>
+            </div>
             <nav class="nav-menu">
                 <button class="nav-btn" id="feedBtn">Feed</button>
+                <button class="nav-btn" id="discoverBtn">Discover</button>
                 <button class="nav-btn" id="profileBtn">Profile</button>
-                <button class="nav-btn" id="homeBtn">Home</button>
             </nav>
         </header>
 
@@ -150,8 +162,15 @@
 
         <!-- Feed -->
         <div id="feed" class="feed-container hidden">
-            <div class="post-creator">
-                <h3 style="margin-bottom: 15px;">Share a moment</h3>
+            <div class="feed-header">
+                <h2>Your Feed</h2>
+                <div id="exploreNotice" class="explore-notice" style="display: block;">
+                    <p>👋 Welcome to OnlyCats! Sign in to start sharing and connecting with other cat parents.</p>
+                </div>
+            </div>
+            
+            <div class="post-creator explore-post-creator" id="explorePostCreator" style="display: none;">
+                <h2>Your Feed</h2>
                 <textarea id="postText" placeholder="What's your pet up to?" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 15px;"></textarea>
                 <div style="display: flex; gap: 10px; align-items: center;">
                     <input type="file" id="postMedia" accept="image/*,video/*" style="display: none;">
@@ -160,13 +179,15 @@
                 </div>
                 <div id="mediaPreview" style="margin-top: 15px;"></div>
             </div>
-            
-            <div id="postsContainer">
-                <!-- Posts will be dynamically generated here -->
-            </div>
-        </div>
 
-        <!-- Profile Page -->
+            <div id="feedPostsContainer" class="feed-posts-container">
+                <div class="loading-spinner" id="feedLoadingSpinner">Loading posts...</div>
+                <div class="no-posts-message" id="feedNoPostsMessage" style="display: none;">
+                    <p>🌟 No posts in your feed yet!</p>
+                    <p>Be the first to share something amazing!</p>
+                </div>
+            </div>
+        </div>        <!-- Profile Page -->
         <div id="profilePage" class="profile-page hidden">
             <div class="profile-header">
                 <div class="profile-avatar" id="profileAvatar">🐱</div>
@@ -199,6 +220,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Explore Page -->
+
+            <div class="explore-header">
+                <h2>🌟 Explore Posts</h2>
+                <p>Discover what pets are up to around the world!</p>
+                <div class="explore-notice" id="exploreNotice" style="display: none;">
+                    <p>📖 Browse freely! <span class="login-prompt">Sign in to like, comment, and share your own posts.</span></p>
+                </div>
+            </div>
+
+            <!-- Add Media Upload Section to Explore Page -->
+            <div class="post-creator explore-post-creator" id="explorePostCreator" style="display: none;">
+                <h3>Share with the Community! 🐱</h3>
+                <textarea id="explorePostText" placeholder="What's your pet up to today?" rows="3"></textarea>
+                <div class="media-controls">
+                    <button class="btn btn-secondary" id="exploreAddMediaBtn">📸 Add Media</button>
+                    <input type="file" id="explorePostMedia" accept="image/*,video/*" style="display: none;">
+                    <button class="btn btn-primary" id="exploreSharePostBtn">Share Post</button>
+                </div>
+                <div id="exploreMediaPreview"></div>
+            </div>
+            
+            <div id="explorePostsContainer" class="posts-container">
+                <!-- Explore posts will be dynamically generated here -->
+            </div>
+        </div>
     </div>
 
     <!-- Authentication Modal Container -->
@@ -211,6 +259,18 @@
 
     <!-- Load configuration first -->
     <script src="config.js" type="module"></script>
+    
+    <!-- Load fake data -->
+    <script src="scripts/fake-data.js"></script>
+    
+    <!-- Load dark mode manager -->
+    <script src="scripts/dark-mode.js"></script>
+    
+    <!-- Load social features -->
+    <script src="scripts/social-features.js"></script>
+    
+    <!-- Load user discovery -->
+    <script src="scripts/user-discovery.js"></script>
     
     <!-- Load main application script -->
     <script src="scripts/main.js" type="module"></script>

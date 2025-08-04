@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyCats - Working Version</title>
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        /* Additional modal styles for auth */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .modal-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .modal-content {
+            position: relative;
+            background: var(--bg-primary);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            text-align: center;
+        }
+        
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .modal-content input {
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+        
+        .modal-content input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        .modal-content p {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--text-secondary);
+        }
+        
+        .modal-content a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+        
+        .modal-content a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-page">
+        <div class="content-container">
+            <svg class="logo" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="75" r="30" fill="none" stroke="currentColor" stroke-width="6"/>
+                <circle cx="50" cy="75" r="12" fill="currentColor"/>
+                <text x="120" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="currentColor">OnlyCats</text>
+            </svg>
+
+            <div class="hero-text">
+                <h1>Share Your Cat's Story</h1>
+                <p>Connect with fellow cat lovers and showcase your feline friends in a safe, welcoming community.</p>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="joinPrideBtn">Join the Pride</button>
+                <button class="btn btn-secondary" id="loginBtn">Login</button>
+            </div>
+
+            <div class="features-preview">
+                <h2>Why Cat Lovers Choose OnlyCats</h2>
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">📸</div>
+                        <h3>Share Photos</h3>
+                        <p>Upload and share beautiful photos of your cats</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Connect</h3>
+                        <p>Chat with other cat enthusiasts worldwide</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">❤️</div>
+                        <h3>Community</h3>
+                        <p>Join a loving community of cat parents</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-secondary">
+                <button class="btn btn-secondary" id="exploreFeedBtn">Explore Posts</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header for app pages -->
+    <header class="header hidden">
+        <div class="logo-small">
+            <svg width="120" height="40" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="75" r="20" fill="none" stroke="white" stroke-width="4"/>
+                <circle cx="50" cy="75" r="8" fill="white"/>
+                <text x="85" y="85" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">OnlyCats</text>
+            </svg>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="backToHomeBtn">🏠 Home</button>
+            <button class="btn dark-mode-toggle" id="darkModeToggle">🌙</button>
+        </div>
+        <nav class="nav-menu">
+            <button class="nav-btn" id="feedBtn">Feed</button>
+            <button class="nav-btn" id="discoverBtn">Discover</button>
+            <button class="nav-btn" id="profileBtn">Profile</button>
+            <button class="nav-btn" id="homeBtn">Home</button>
+        </nav>
+    </header>
+
+    <!-- Feed Page -->
+    <div id="feedPage" class="page hidden">
+        <div class="feed-container">
+            <h1>Your Feed</h1>
+            <p>Welcome to your personalized cat feed! Here you'll see posts from cats you follow.</p>
+            <div class="placeholder-content">
+                <p>🐱 No posts yet. Start following some cats to see their updates here!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="page hidden">
+        <div class="profile-container">
+            <h1>Your Profile</h1>
+            <p>Manage your cat profiles and see your posts.</p>
+            <div class="placeholder-content">
+                <p>🐾 Create your first cat profile to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explore Page -->
+    <div id="explorePage" class="page hidden">
+        <div class="explore-container">
+            <h1>Explore Cats</h1>
+            <p>Discover amazing cats from around the world!</p>
+            <div class="placeholder-content">
+                <p>🌟 Explore posts from cat lovers everywhere!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discover Page -->
+    <div id="discoverPage" class="page hidden">
+        <div class="discover-container">
+            <h1>Discover</h1>
+            <p>Find new cats and communities to follow.</p>
+            <div class="placeholder-content">
+                <p>🔍 Discover new feline friends!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main-simple-fixed.js"></script>
+</body>
+</html>

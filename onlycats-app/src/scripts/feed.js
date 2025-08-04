@@ -4,9 +4,10 @@ const demoPosts = [
     {
         id: 1,
         author: "Whiskers",
+        authorId: "fake_1",
         authorType: "cat",
         content: "Just discovered the perfect sunny spot by the window! 😸",
-        media: null,
+        media: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=600&h=400&fit=crop",
         likes: 15,
         comments: [
             { author: "Mittens", content: "So jealous! My humans moved my favorite spot 😿" },
@@ -18,9 +19,10 @@ const demoPosts = [
     {
         id: 2,
         author: "Luna",
+        authorId: "fake_2",
         authorType: "cat",
         content: "Treated myself to some fancy tuna today. Living my best life! 🐟",
-        media: null,
+        media: "https://images.unsplash.com/photo-1571566882372-1598d88abd90?w=600&h=400&fit=crop",
         likes: 23,
         comments: [
             { author: "Shadow", content: "Tuna is life! 🐟❤️" }
@@ -31,14 +33,58 @@ const demoPosts = [
     {
         id: 3,
         author: "Tiger",
+        authorId: "fake_3",
         authorType: "cat",
         content: "Chased a laser pointer for 20 minutes. Still didn't catch it! 🐾",
-        media: null,
+        media: "https://images.unsplash.com/photo-1561948955-570b270e7c36?w=600&h=400&fit=crop",
         likes: 8,
         comments: [
             { author: "Luna", content: "Lasers are tricky!" }
         ],
         timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000),
+        liked: false
+    },
+    {
+        id: 4,
+        author: "Shadow",
+        authorId: "fake_4",
+        authorType: "cat",
+        content: "Observing the humans from my secret hiding spot under the couch. 👀",
+        media: "https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=600&h=400&fit=crop",
+        likes: 27,
+        comments: [
+            { author: "Tiger", content: "Master of stealth! 🥷" }
+        ],
+        timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000),
+        liked: false
+    },
+    {
+        id: 5,
+        author: "Mittens",
+        authorId: "fake_5",
+        authorType: "cat",
+        content: "Just got groomed and feeling fabulous! My fluff is at maximum level. ✨",
+        media: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&h=400&fit=crop",
+        likes: 42,
+        comments: [
+            { author: "Luna", content: "So fluffy! 😍" },
+            { author: "Shadow", content: "Looking good!" }
+        ],
+        timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000),
+        liked: false
+    },
+    {
+        id: 6,
+        author: "Felix",
+        authorId: "fake_6",
+        authorType: "cat",
+        content: "Discovered a new cardboard fortress today! Ready to defend my territory. 🏰",
+        media: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=600&h=400&fit=crop",
+        likes: 19,
+        comments: [
+            { author: "Tiger", content: "Epic castle! 🏰" }
+        ],
+        timestamp: new Date(Date.now() - 7 * 60 * 60 * 1000),
         liked: false
     }
 ];
@@ -79,13 +125,32 @@ function renderPosts() {
     posts.forEach(post => {
         const postDiv = document.createElement('div');
         postDiv.className = 'post';
+        
+        // Get user avatar for fake users
+        let userAvatar = getEmojiForType(post.authorType);
+        if (post.authorId && window.fakeUsers) {
+            const fakeUser = window.fakeUsers.find(u => u.id === post.authorId);
+            if (fakeUser) {
+                userAvatar = `<img src="${fakeUser.avatar}" alt="${post.author}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">`;
+            }
+        }
+        
         postDiv.innerHTML = `
             <div class="post-header">
-                <div class="profile-pic">${getEmojiForType(post.authorType)}</div>
+                <div class="profile-pic">${userAvatar}</div>
                 <div class="post-info">
-                    <h3>${post.author}</h3>
+                    <h3 onclick="${post.authorId ? `userDiscovery.viewProfile('${post.authorId}')` : ''}" 
+                        style="${post.authorId ? 'cursor: pointer; color: var(--accent-primary);' : ''}">${post.author}</h3>
                     <p>${formatTimestamp(post.timestamp)}</p>
                 </div>
+                ${post.authorId && window.followManager ? `
+                    <div class="post-actions-header">
+                        <button class="btn btn-sm ${window.followManager.isFollowing(post.authorId) ? 'btn-secondary' : 'btn-primary'}" 
+                                onclick="window.followManager.toggleFollow('${post.authorId}', this)">
+                            ${window.followManager.isFollowing(post.authorId) ? '✓ Following' : '+ Follow'}
+                        </button>
+                    </div>
+                ` : ''}
             </div>
             <div class="post-content">
                 <p>${post.content}</p>
@@ -98,6 +163,11 @@ function renderPosts() {
                 <button onclick="toggleComments(${post.id})" class="action-btn">
                     💬 ${post.comments.length}
                 </button>
+                ${post.authorId ? `
+                    <button onclick="window.dmManager?.openDM('${post.authorId}')" class="action-btn">
+                        💌 Message
+                    </button>
+                ` : ''}
             </div>
             <div class="comments-section" id="comments-${post.id}" style="display: none;">
                 <div class="comments-list">

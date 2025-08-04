@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnlyCats - The purrfect social network for cats and their humans. Share photos, connect with other pet parents, and create amazing profiles for your feline friends.">
+    <meta name="keywords" content="cats, pets, social media, pet community, cat photos, pet profiles">
+    <meta name="author" content="OnlyCats">
+    <meta property="og:title" content="OnlyCats - Social Media for Cats & Pets">
+    <meta property="og:description" content="Join the purrfect social network for cats and their humans">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <meta property="og:url" content="https://onlycats.com">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <title>OnlyCats - Social Media for Cats & Pets</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/feed.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="styles/dark-mode.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <link rel="stylesheet" href="styles/discovery.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing" class="landing-page">
+        <svg class="logo" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#4ECDC4;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <circle cx="50" cy="75" r="35" fill="none" stroke="url(#textGradient)" stroke-width="6"/>
+            <circle cx="50" cy="75" r="15" fill="url(#textGradient)"/>
+            <text x="100" y="90" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#textGradient)">OnlyCats</text>
+        </svg>
+        
+        <div class="hero-text">
+            <h1>Welcome to OnlyCats</h1>
+            <p>The purrfect social network for cats and their humans</p>
+        </div>
+        
+        <div class="cta-buttons">
+            <button class="btn btn-primary" id="joinPrideBtn">Join the Pride</button>
+            <button class="btn btn-secondary" id="loginBtn">Login</button>
+            <button class="btn btn-secondary" id="exploreFeedBtn">Explore Posts</button>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🐱</div>
+                <h3>Cat Profiles</h3>
+                <p>Create detailed profiles for your feline friends</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3>Share Moments</h3>
+                <p>Upload photos and videos of your pets</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💕</div>
+                <h3>Connect & Love</h3>
+                <p>Like, comment, and follow other pet parents</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        <header class="header">
+            <div class="logo-small">
+                <svg width="120" height="40" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="75" r="20" fill="none" stroke="white" stroke-width="4"/>
+                    <circle cx="50" cy="75" r="8" fill="white"/>
+                    <text x="85" y="85" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">OnlyCats</text>
+                </svg>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn" id="feedBtn">Feed</button>
+                <button class="nav-btn" id="discoverBtn">Discover</button>
+                <button class="nav-btn" id="profileBtn">Profile</button>
+                <button class="nav-btn" id="homeBtn">Home</button>
+            </nav>
+        </header>
+
+        <!-- Profile Creation Form -->
+        <div id="profileForm" class="profile-form hidden">
+            <h2>Create Your Pet's Profile</h2>
+            <form id="petProfileForm">
+                <div class="form-group">
+                    <label for="petName">Pet Name</label>
+                    <input type="text" id="petName" name="petName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="petEmail">Pet Email (for fun!)</label>
+                    <input type="email" id="petEmail" name="petEmail" placeholder="fluffy@onlycats.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="petAge">Age</label>
+                    <input type="number" id="petAge" name="petAge" min="0" max="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="petType">Pet Type</label>
+                    <select id="petType" name="petType" required>
+                        <option value="">Select pet type</option>
+                        <option value="cat">Cat</option>
+                        <option value="dog">Dog</option>
+                        <option value="bird">Bird</option>
+                        <option value="rabbit">Rabbit</option>
+                        <option value="hamster">Hamster</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="petBreed">Breed</label>
+                    <input type="text" id="petBreed" name="petBreed" placeholder="e.g., Persian, Maine Coon">
+                </div>
+                
+                <div class="form-group">
+                    <label for="petStatus">Relationship Status</label>
+                    <select id="petStatus" name="petStatus">
+                        <option value="single">Single and ready to mingle</option>
+                        <option value="taken">Happily taken</option>
+                        <option value="complicated">It's complicated</option>
+                        <option value="looking">Looking for treats</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="petBio">Bio</label>
+                    <textarea id="petBio" name="petBio" rows="4" placeholder="Tell us about your pet's personality..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                        <div id="uploadText">📸 Click to upload a photo</div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Profile</button>
+            </form>
+        </div>
+
+        <!-- Feed -->
+        <div id="feed" class="feed-container hidden">
+            <div class="post-creator">
+                <h3 style="margin-bottom: 15px;">Share a moment</h3>
+                <textarea id="postText" placeholder="What's your pet up to?" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 15px;"></textarea>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="file" id="postMedia" accept="image/*,video/*" style="display: none;">
+                    <button id="addMediaBtn" class="btn" style="background: #f0f0f0; color: #333;">📎 Add Media</button>
+                    <button id="sharePostBtn" class="btn btn-primary">Share</button>
+                </div>
+                <div id="mediaPreview" style="margin-top: 15px;"></div>
+            </div>
+            
+            <div id="postsContainer">
+                <!-- Posts will be dynamically generated here -->
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="profile-page hidden">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">🐱</div>
+                <h2 id="profileName">Your Pet</h2>
+                <p id="profileBio">No bio yet</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">248</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">180</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3 style="margin-bottom: 20px;">Pet Details</h3>
+                <div id="profileDetails">
+                    <p><strong>Email:</strong> <span id="profileEmail">Not set</span></p>
+                    <p><strong>Age:</strong> <span id="profileAge">Unknown</span></p>
+                    <p><strong>Type:</strong> <span id="profileType">Not specified</span></p>
+                    <p><strong>Breed:</strong> <span id="profileBreed">Mixed</span></p>
+                    <p><strong>Status:</strong> <span id="profileStatus">Single</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discover Page -->
+        <div id="discoverPage" class="discover-page hidden">
+            <div class="discover-header">
+                <h2>🔍 Discover New Friends</h2>
+                <p>Find and connect with other pet lovers!</p>
+                
+                <!-- Search Section -->
+                <div class="search-section">
+                    <div class="search-bar">
+                        <input type="text" id="userSearchInput" placeholder="Search users by name or pet type..." />
+                        <button id="searchBtn" class="btn btn-primary">🔍 Search</button>
+                    </div>
+                    <div class="search-filters">
+                        <select id="petTypeFilter">
+                            <option value="">All Pet Types</option>
+                            <option value="cat">Cats</option>
+                            <option value="dog">Dogs</option>
+                            <option value="bird">Birds</option>
+                            <option value="rabbit">Rabbits</option>
+                            <option value="hamster">Hamsters</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profiles Grid -->
+            <div class="users-grid" id="usersGrid">
+                <!-- Users will be dynamically generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal Container -->
+    <div id="modal-container" class="modal-container hidden">
+        <!-- Modal content will be inserted here by JavaScript -->
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="imageLightbox" class="image-lightbox hidden">
+        <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightboxImage" src="" alt="Lightbox image">
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Load configuration first -->
+    <script src="config.js" type="module"></script>
+    
+    <!-- Load enhanced fake data -->
+    <script src="scripts/fake-data-enhanced.js"></script>
+    
+    <!-- Load fake users for discover page -->
+    <script src="scripts/fake-users.js"></script>
+    
+    <!-- Load Google Authentication -->
+    <script src="scripts/google-auth.js"></script>
+    
+    <!-- Load dark mode manager -->
+    <script src="scripts/dark-mode.js"></script>
+    
+    <!-- Load social features -->
+    <script src="scripts/social-features.js"></script>
+    
+    <!-- Load user discovery -->
+    <script src="scripts/user-discovery.js"></script>
+    
+    <!-- Load main application script (using the working version) -->
+    <script src="scripts/main.js" type="module"></script>
+    
+    <!-- Load additional modules -->
+    <script src="scripts/api.js" type="module"></script>
+    <script src="scripts/profile.js" type="module"></script>
+    <script src="scripts/feed.js" type="module"></script>
+    <script src="scripts/navigation.js" type="module"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+
+    <!-- Google API -->
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+    
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX', {
+            'page_title': 'OnlyCats',
+            'app_name': 'OnlyCats',
+            'app_version': '1.0.0'
+        });
+    </script>
+</body>
+</html>

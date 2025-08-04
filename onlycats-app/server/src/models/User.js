@@ -20,8 +20,36 @@ const userSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: [true, 'Password is required'],
+        required: function() {
+            return this.authProvider === 'email';
+        },
         minlength: [6, 'Password must be at least 6 characters long']
+    },
+    // Google Auth fields
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true
+    },
+    firstName: {
+        type: String,
+        trim: true
+    },
+    lastName: {
+        type: String,
+        trim: true
+    },
+    profileImage: {
+        type: String
+    },
+    authProvider: {
+        type: String,
+        enum: ['email', 'google'],
+        default: 'email'
+    },
+    isEmailVerified: {
+        type: Boolean,
+        default: false
     },
     role: {
         type: String,
@@ -42,7 +70,11 @@ const userSchema = new mongoose.Schema({
     }],
     following: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Pet'
+        ref: 'User'
+    }],
+    followers: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
     }],
     createdAt: {
         type: Date,
@@ -53,9 +85,9 @@ const userSchema = new mongoose.Schema({
     }
 });
 
-// Hash password before saving
+// Hash password before saving (only for email auth)
 userSchema.pre('save', async function(next) {
-    if (this.isModified('password')) {
+    if (this.isModified('password') && this.password && this.authProvider === 'email') {
         this.password = await bcrypt.hash(this.password, 10);
     }
     next();
