@@ -32,8 +32,7 @@ usermod -aG sudo onlycats
 # Clone repository (will be replaced with actual repo URL)
 echo "📥 Cloning OnlyCats repository..."
 cd /home/onlycats
-# GITHUB_REPO_URL_PLACEHOLDER
-git clone GITHUB_REPO_URL_PLACEHOLDER app
+git clone https://github.com/Aliradif/OnlyCats.git app
 cd app/onlycats-app/server
 
 # Set ownership
@@ -48,8 +47,8 @@ echo "🔧 Setting up environment variables..."
 sudo -u onlycats tee .env > /dev/null << EOL
 NODE_ENV=production
 PORT=5000
-MONGODB_URI=mongodb+srv://onlycats_user:YY9epd9rpO0bLIPj@onlycats-production.0dq1ijg.mongodb.net/?retryWrites=true&w=majority&appName=onlycats-production
-JWT_SECRET=onlycats-super-secure-production-jwt-secret-key-32-chars-minimum
+MONGODB_URI=NEW-MONGODB-CONNECTION-STRING-TO-BE-UPDATED
+JWT_SECRET=NEW-SECURE-JWT-SECRET-TO-BE-UPDATED
 AWS_S3_BUCKET=onlycats-uploads-20250801233732
 AWS_REGION=us-east-1
 CORS_ORIGIN=https://\$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)

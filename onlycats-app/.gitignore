@@ -23,6 +23,8 @@ amplify-deployment-info.txt
 *.pfx
 onlycats-key*
 *-key-secure.pem
+**/onlycats-key*
+**/*-key-*
 
 # Database Files
 *.db
@@ -60,6 +62,8 @@ bower_components
 # Node.js Dependencies
 node_modules/
 jspm_packages/
+package-lock.json
+**/node_modules/.package-lock.json
 
 # Snowpack dependency directory
 web_modules/

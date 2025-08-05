@@ -15,6 +15,8 @@ const verifyRoutes = require('./routes/verify');
 const userRoutes = require('./routes/users');
 const postRoutes = require('./routes/posts');
 const petRoutes = require('./routes/pets');
+const followRoutes = require('./routes/follow');
+const messageRoutes = require('./routes/messages');
 
 // Initialize express
 const app = express();
@@ -57,6 +59,8 @@ app.use('/api/auth', rateLimits.api, verifyRoutes);
 app.use('/api/users', rateLimits.api, userRoutes);
 app.use('/api/posts', rateLimits.api, postRoutes);
 app.use('/api/pets', rateLimits.api, petRoutes);
+app.use('/api/follow', rateLimits.api, followRoutes);
+app.use('/api/messages', rateLimits.api, messageRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
